@@ -1,0 +1,318 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    background-color: #0a0e27;
+    color: #00ff00;
+    overflow: hidden;
+    height: 100vh;
+}
+
+/* Container do Jogo */
+#game-container {
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(135deg, #0a0e27 0%, #1a1a3f 100%);
+}
+
+/* HUD - Interface */
+#hud {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 100;
+}
+
+/* Stats do Personagem - Canto superior esquerdo */
+#player-stats {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid #00ff00;
+    padding: 15px;
+    border-radius: 5px;
+    min-width: 250px;
+    font-size: 12px;
+    pointer-events: auto;
+}
+
+.stat-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.stat-bar span:first-child {
+    min-width: 50px;
+    font-weight: bold;
+}
+
+.bar {
+    flex: 1;
+    height: 20px;
+    background-color: #1a1a1a;
+    border: 1px solid #00ff00;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.bar .fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00ff00, #00aa00);
+    width: 100%;
+    transition: width 0.3s ease;
+}
+
+.stat-info {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid #00ff00;
+    font-size: 11px;
+}
+
+/* Painel de Missão */
+#mission-panel {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid #ffd700;
+    padding: 15px;
+    border-radius: 5px;
+    max-width: 300px;
+    pointer-events: auto;
+}
+
+#mission-panel h3 {
+    color: #ffd700;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    font-size: 12px;
+}
+
+#mission-panel p {
+    font-size: 11px;
+    color: #00ff00;
+    line-height: 1.5;
+}
+
+/* Inventário */
+#inventory-panel {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid #ff6600;
+    padding: 15px;
+    border-radius: 5px;
+    max-width: 200px;
+    pointer-events: auto;
+    display: none;
+}
+
+#inventory-panel.visible {
+    display: block;
+}
+
+#inventory-panel h3 {
+    color: #ff6600;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    font-size: 12px;
+}
+
+.inventory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+}
+
+.inventory-slot {
+    width: 40px;
+    height: 40px;
+    background-color: #1a1a1a;
+    border: 1px solid #ff6600;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.inventory-slot:hover {
+    transform: scale(1.1);
+    background-color: #2a2a2a;
+}
+
+/* Painel de Controles */
+#controls-panel {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid #00ffff;
+    padding: 15px;
+    border-radius: 5px;
+    max-width: 250px;
+    font-size: 11px;
+    pointer-events: auto;
+}
+
+#controls-panel h3 {
+    color: #00ffff;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+#controls-panel p {
+    margin: 5px 0;
+    line-height: 1.4;
+}
+
+/* Minimap */
+#minimap {
+    position: fixed;
+    top: 200px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.9);
+    border: 2px solid #00ff00;
+    border-radius: 5px;
+    padding: 5px;
+    pointer-events: auto;
+}
+
+#minimap-canvas {
+    display: block;
+    background-color: #000;
+    border-radius: 3px;
+}
+
+/* Menus */
+.menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    pointer-events: auto;
+}
+
+.menu.hidden {
+    display: none;
+    pointer-events: none;
+}
+
+#main-menu {
+    background: linear-gradient(135deg, #0a0e27 0%, #1a1a3f 100%);
+}
+
+.menu-content {
+    text-align: center;
+    background: rgba(0, 0, 0, 0.8);
+    border: 3px solid #ffd700;
+    padding: 50px;
+    border-radius: 10px;
+    max-width: 500px;
+}
+
+.menu-content h1 {
+    font-size: 48px;
+    color: #ffd700;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px #ffd700;
+}
+
+.menu-content p {
+    color: #00ff00;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+.menu-content button {
+    display: block;
+    width: 100%;
+    padding: 15px 30px;
+    margin: 10px 0;
+    background-color: #1a1a1a;
+    color: #00ff00;
+    border: 2px solid #00ff00;
+    font-family: 'Courier New', monospace;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: all 0.3s;
+    text-transform: uppercase;
+}
+
+.menu-content button:hover {
+    background-color: #00ff00;
+    color: #000;
+    box-shadow: 0 0 20px #00ff00;
+}
+
+.menu-content button:active {
+    transform: scale(0.98);
+}
+
+/* Notificações */
+.notification {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.9);
+    border: 2px solid #ff0000;
+    color: #ff0000;
+    padding: 20px 40px;
+    border-radius: 5px;
+    font-size: 18px;
+    z-index: 999;
+    animation: fadeInOut 2s ease-in-out;
+}
+
+@keyframes fadeInOut {
+    0% { opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    #player-stats {
+        font-size: 10px;
+        top: 10px;
+        left: 10px;
+        min-width: 200px;
+        padding: 10px;
+    }
+
+    #mission-panel {
+        top: 10px;
+        right: 10px;
+        max-width: 250px;
+        padding: 10px;
+    }
+
+    #controls-panel {
+        display: none;
+    }
+}

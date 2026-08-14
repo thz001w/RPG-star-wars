@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star Wars RPG 3D</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container"></div>
+    
+    <!-- HUD - Interface do Jogo -->
+    <div id="hud">
+        <!-- Stats do Personagem -->
+        <div id="player-stats">
+            <div class="stat-bar">
+                <span>Vida:</span>
+                <div class="bar">
+                    <div id="health-bar" class="fill"></div>
+                </div>
+                <span id="health-text">100/100</span>
+            </div>
+            
+            <div class="stat-bar">
+                <span>Energia:</span>
+                <div class="bar">
+                    <div id="energy-bar" class="fill"></div>
+                </div>
+                <span id="energy-text">100/100</span>
+            </div>
+            
+            <div class="stat-info">
+                <span id="level-text">Nível: 1</span>
+                <span id="exp-text">Exp: 0/100</span>
+            </div>
+        </div>
+
+        <!-- Missão/Objetivo -->
+        <div id="mission-panel">
+            <h3>Missão Atual</h3>
+            <p id="mission-text">Explorar o planeta Tatooine...</p>
+        </div>
+
+        <!-- Inventário -->
+        <div id="inventory-panel">
+            <h3>Inventário</h3>
+            <div id="inventory-grid" class="inventory-grid"></div>
+        </div>
+
+        <!-- Controles -->
+        <div id="controls-panel">
+            <p><strong>Controles:</strong></p>
+            <p>W/A/S/D - Mover | Espaço - Pular</p>
+            <p>Mouse - Câmera | Click - Atacar</p>
+            <p>E - Interagir | I - Inventário | P - Pausa</p>
+        </div>
+
+        <!-- Minimap -->
+        <div id="minimap">
+            <canvas id="minimap-canvas" width="150" height="150"></canvas>
+        </div>
+    </div>
+
+    <!-- Menu de Pausa -->
+    <div id="pause-menu" class="menu hidden">
+        <div class="menu-content">
+            <h1>JOGO PAUSADO</h1>
+            <button onclick="game.resume()">Continuar</button>
+            <button onclick="game.restart()">Reiniciar</button>
+            <button onclick="game.mainMenu()">Menu Principal</button>
+        </div>
+    </div>
+
+    <!-- Menu Principal -->
+    <div id="main-menu" class="menu">
+        <div class="menu-content">
+            <h1>⭐ STAR WARS RPG 3D ⭐</h1>
+            <p>Uma jornada épica na Galáxia Distante</p>
+            <button onclick="game.startGame()">Iniciar Jogo</button>
+            <button onclick="game.showControls()">Controles</button>
+            <button onclick="location.reload()">Sair</button>
+        </div>
+    </div>
+
+    <!-- Script do Three.js via CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- Scripts do jogo -->
+    <script src="game.js"></script>
+</body>
+</html>
